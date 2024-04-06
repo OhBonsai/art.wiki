@@ -60,7 +60,7 @@ float sdf_polygon3(vec2 P, float radius, int sides) {
 }
 
 ```
-Finally, we get the following graphic.
+Finally, we get the following graphic. 
 
 <img src="https://cdn.nlark.com/yuque/0/2024/gif/1780674/1712292787856-db9f1bb5-7773-4c34-87d2-f9abf6253696.gif#averageHue=%23c4c4c4&clientId=uff100f81-68d5-4&from=drop&id=u73dc4c4c&originHeight=540&originWidth=960&originalType=binary&ratio=2&rotation=0&showTitle=false&size=522557&status=done&style=none&taskId=u5dedb709-2fab-4a4f-9e5f-30904b0c3d9&title=" width="720"/>
 

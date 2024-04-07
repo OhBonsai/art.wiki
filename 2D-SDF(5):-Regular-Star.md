@@ -64,8 +64,9 @@ float sdf_star(vec2 P, float outRadius, float inRadius, int sides) {
 
 }
 ```
+
 Finally, We got this :)
 
-<kbd><img src="https://cdn.nlark.com/yuque/0/2024/gif/1780674/1712488963524-146933d7-b622-47bb-81f3-343ace8bd8fe.gif#averageHue=%23b4763c&clientId=u7d4b90ea-b946-4&from=drop&id=u1b3ee01b&originHeight=540&originWidth=960&originalType=binary&ratio=2&rotation=0&showTitle=false&size=1693504&status=done&style=none&taskId=ud0b46806-4b16-413b-b772-167cb6f577d&title=" width="720"/></kbd>
 
+<kbd><img src="https://cdn.nlark.com/yuque/0/2024/gif/1780674/1712488963524-146933d7-b622-47bb-81f3-343ace8bd8fe.gif#averageHue=%23b4763c&clientId=u7d4b90ea-b946-4&from=drop&id=u1b3ee01b&originHeight=540&originWidth=960&originalType=binary&ratio=2&rotation=0&showTitle=false&size=1693504&status=done&style=none&taskId=ud0b46806-4b16-413b-b772-167cb6f577d&title=" width="720"/></kbd>
 

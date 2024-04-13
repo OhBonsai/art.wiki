@@ -2,6 +2,7 @@ After understanding the concepts of vector angles, polar coordinates, symmetry, 
 
 - shadertoy: [https://www.shadertoy.com/view/4cGGWR](https://www.shadertoy.com/view/4cGGWR)
 
+![b (1)](https://github.com/OhBonsai/art/assets/18596879/fc3d7858-e7af-4924-9538-5e422f8dd01a)
 
 <kbd><img src="https://cdn.nlark.com/yuque/0/2024/gif/1780674/1713011940475-32f161d5-db9e-498d-93df-e2b0c469a6f3.gif#averageHue=%23680c06&clientId=u022418d4-847f-4&from=paste&height=270&id=u18f87f52&originHeight=540&originWidth=960&originalType=binary&ratio=2&rotation=0&showTitle=false&size=1423390&status=done&style=none&taskId=ucf9c3225-2f7d-4661-b9b2-b1faefd7ea5&title=&width=480" width="720"/></kbd>
 

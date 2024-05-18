@@ -60,19 +60,16 @@ $$
 When we seek the $n^{th}$ root of a complex number $z$, the result can be expressed as
 
 $$
-z^{1/n} = r^{1/n} \left( \cos \left( \frac{\theta + 2k\pi}{n} \right) + i\sin \left( \frac{\theta + 2k\pi}{n} \right) \right), \quad k = 0, 1, \ldots, n-1
+z^{1/n} = r^{1/n} \left( \cos \left( \frac{\theta + 2k\pi}{n} \right) + i\sin \left( \frac{\theta + 2k\pi}{n} \right) \right),  k = 0, 1, \ldots, n-1
 $$
 
 ### Cardano's Equation
 
 An equation of the form
-
 $$
 x^3 + px + q = 0
 $$
-
  which lacks a quadratic term, is known as the “Depressed form” or “Cardano's form.” Its roots are given by the following formula:
-
 $$
 x = \sqrt[3]{-\frac{q}{2} + \sqrt{\left(\frac{q}{2}\right)^2 + \left(\frac{p}{3}\right)^3}} + \sqrt[3]{-\frac{q}{2} - \sqrt{\left(\frac{q}{2}\right)^2 + \left(\frac{p}{3}\right)^3}}
 $$
@@ -101,7 +98,9 @@ Viète's formulas, are a set of theorems about the relationship between the root
 
 $$
 a_nx^n + a_{n-1}x^{n-1} + \dots + a_1x + a_0 = 0 
+
 \implies
+
 \begin{cases}
 x_1 + x_2 + \dots + x_n = -\frac{a_{n-1}}{a_n} \\
 x_1x_2 + x_1x_3 + \dots + x_{n-1}x_n = \frac{a_{n-2}}{a_n} \\
@@ -142,18 +141,19 @@ vec2 Bezier(vec2 a, vec2 b, vec2 c, float t) {
 ```
 
 Also
-
 $$
 mix(a, b, t) = a\cdot(1-t) + b\cdot t
 $$
 
 In mathmatical formulas
-
 $$
 \begin{aligned}
+
 P(t) 
 &= (1 - t)^2 \cdot A + 2 \cdot (1 - t) \cdot t \cdot B + t^2 \cdot C  \\
 &=(1-2t+t^2) \cdot A + (2t - 2t^2) \cdot B + t^2 \cdot C              \\
+
+
 let  f(t) = P(t) - p  
 \implies f(t) 
 &= (A-2B+C) \cdot t^2 + 2 \cdot (B-A) \cdot t + A-p                   \\
@@ -167,6 +167,7 @@ d=A-p
 \end{cases} 
 \implies f(t) 
 &= b \cdot t^2 + c \cdot t + d
+
 \end{aligned}
 $$
 
@@ -175,7 +176,6 @@ $$
 
 
 Thus, the problem of the distance field for the Bézier curve becomes
-
 $$
 what \ value \ t, the \ minimum \ value \ of \  |f(t)|
 $$
@@ -193,6 +193,7 @@ $$
 $$
 
 Applying basic polynomial differentiation
+
 
 $$
 \begin{aligned}
@@ -234,60 +235,73 @@ To find the turning points. take the second derivative and shift to zero locatio
 $$
 \begin{aligned}
 f(x)=x^3 + a_2x^2 + a_1x + a_0  &\implies f''(x) = 6x + 2a_2 =0 \\
-x\to x - \frac{a_2}{3} &\implies x^3 + a_1x + a_0 = 0 
+x\to x - \frac{a_2}{3} &\implies x^3 + (a_1-\frac{a_2^2}{3})x + (a_0 + \frac{a_2*(2a_2^2 - 9a_1)}{27}))= 0 
+
 \end{aligned}
+
 $$
+
 
 Using Cardano's formula variables $p$ and $q$
 
 $$
 let \begin{cases}
-p=-\frac{a_1}{3} \\
-q=-\frac{a_0}{2} \\
+p=a_1-\frac{a_2^2}{3} \\
+q=a_0 + \frac{a_2*(2a_2^2 - 9a_1)}{27} \\
 \end{cases} \implies
-x^3 = 3px + 2q  \\
+x^3 = -3(\frac{p}3)x + 2(-\frac{q}2)  \\
 $$
 
 $$
+let \begin{cases}
+m = \frac{p}3 \\
+n= -\frac{q}2 \\
+\end{cases} \implies
+x^3 = -3mx + 2n  \\
+$$
+
+$$
+
+
+
 \begin{aligned}
 let \ x\to s+t &\implies x^3 = 3st(s+t) + s^3 + t^3 \\
 &\implies x^3 = 3st\cdot x + s^3 + t^3  
 \end{aligned}
-$$
 
+$$
 
 
 By comparing coefficients from Equations 1 and 2 as above,
 
+
 $$
 \begin{cases}
-  s^3 \cdot t^3 = p^3 \\
-   s^3 + t^3 = 2q  
+  s^3 \cdot t^3 = m^3 \\
+   s^3 + t^3 = 2n  
 \end{cases}
 $$
-
-According to Vieta's formulas, $s^3$ and $t^3$ are roots of the equation $x^2 - 2qx + p^3 = 0$, so we have
+According to Vieta's formulas, $s^3$ and $t^3$ are roots of the equation $x^2 - 2nx + m^3 = 0$, so we have
 
 $$
 \begin{cases}
-  s^3 = q + \sqrt{q^2-p^3} \\
-   t^3 = q - \sqrt{q^2-p^3} 
+  s^3 = n + \sqrt{n^2-m^3} \\
+   t^3 = n - \sqrt{n^2-m^3} 
 \end{cases}
 $$
 
  unfolding the equation gives us
-
 $$
-x = s+t =  \sqrt[3]{ q + \sqrt{q^2-p^3}} + \sqrt[3]{q - \sqrt{q^2-p^3}}
+x = s+t =  \sqrt[3]{ n + \sqrt{n^2-m^3}} + \sqrt[3]{n - \sqrt{n^2-m^3}}
 $$
-
 Applying the cubic roots of unity allows for full expansion
+
 
 $$
 \implies  x= \begin{cases}
-\sqrt[3]{ q + \sqrt{q^2-p^3}} + \sqrt[3]{q - \sqrt{q^2-p^3}} \\
-\omega \sqrt[3]{ q + \sqrt{q^2-p^3}} + \omega^2\sqrt[3]{q - \sqrt{q^2-p^3}} \\
- \omega^2\sqrt[3]{ q + \sqrt{q^2-p^3}} + \omega \sqrt[3]{q - \sqrt{q^2-p^3}} \\
+\sqrt[3]{ n + \sqrt{n^2-m^3}} + \sqrt[3]{n - \sqrt{n^2-m^3}} \\
+\omega \sqrt[3]{ n + \sqrt{n^2-m^3}} + \omega^2\sqrt[3]{n - \sqrt{n^2-m^3}} \\
+ \omega^2\sqrt[3]{ n + \sqrt{n^2-m^3}} + \omega \sqrt[3]{n - \sqrt{n^2-m^3}} \\
 
 \end{cases} \\
 \omega = e^{\frac{2\pi}{3}i} = -\frac12 + \frac{\sqrt{3}}{2}i
@@ -301,32 +315,27 @@ The issue with this solution is that it only becomes clear which roots are real 
 
 
 Using the triple angle formula, we have
-
 $$
 \cos(3\theta)  = 4\cos^3 \theta - 3\cos \theta
 $$
-
 Similarly, this is a cubic equation, so if we have the following cubic equation, it can be inferred that
 
 $$
 4x^3 - 3x - cos3\theta = 0 \implies x = cos\theta
 $$
-
 Recalling our equation from the previous section
 
 $$
 x^3 = 3px + 2q  
 $$
-
 If we make a substitution such that equation satisfies the triple angle formula, we can directly obtain the solution
 
 $$
 \begin{aligned}
 x = 2\sqrt{p} \ C &\implies  4C^3 - 3C = \frac{q}{p\sqrt{p}}  = cos3\theta \\
-&\implies x = 2\sqrt{p} cos(\frac{\phi +2k\pi}{3}), \phi = arccos(\frac{q}{p\sqrt{p}}) , \quad k = 0, 1, 2
+&\implies x = 2\sqrt{p} cos(\frac{\phi +2k\pi}{3}), \phi = arccos(\frac{q}{p\sqrt{p}}) ,  k = 0, 1, 2
 \end{aligned}
 $$
-
 This solution is the method used in code.
 
 
@@ -340,7 +349,6 @@ $$
    t^3 = q - \sqrt{q^2-p^3} 
 \end{cases}
 $$
-
 Let's consider the situation with three real roots when $q^2 < p^3$. If $q^2 < p^3$, $s^3$ and $t^3$ are a pair of conjugate complex numbers
 
 $$
@@ -365,17 +373,15 @@ Placing $s^3$ and $t^3$ into polar coordinates, we can get the following diagram
 
 
 Taking the cube root of $s^3$ and using the formula for De Moivre's Theorem
-
 $$
-z^{1/3} = r^{1/3} \left( \cos \left( \frac{\phi + 2k\pi}{3} \right) + i\sin \left( \frac{\phi + 2k\pi}{3} \right) \right), \quad k = 0, 1, \ldots, n-1
+z^{1/3} = r^{1/3} \left( \cos \left( \frac{\phi + 2k\pi}{3} \right) + i\sin \left( \frac{\phi + 2k\pi}{3} \right) \right), \space k = 0, 1, \ldots, n-1
 $$
-
 Directly yielding the three solutions.
+
 
 <div style="text-align:center"><img src="https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/577ab8e15bd94dfa90f72e008d1848d7~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1500&h=1007&s=153804&e=png&b=ffffff" alt="Alt" width="360"/></div>
 
 For the root 0
-
 $$
 x = s_0 + t_0 = 2RealPart(s_0) = 2\sqrt{p} \ \ cos(\phi/3)
 $$
@@ -383,9 +389,8 @@ $$
 <div style="text-align:center"><img src="https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/eea1242b84f844ba92060a2c5ff6895e~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=2584&h=1536&s=258893&e=png&b=ffffff" alt="Alt" width="360"/></div>
 
 By adding $s$ and $t$ in the polar coordinate complex plane as vectors, we arrive at the same solution as in the previous sections!!! Behind this actually lies the Euler's formula
-
 $$
-x= 2\sqrt{p} \cos \left( \frac{\phi + 2k\pi}{3} \right) , \phi = arccos(\frac{q}{p\sqrt{p}})  \quad k = 0, 1, 2
+x= 2\sqrt{p} \cos \left( \frac{\phi + 2k\pi}{3} \right) , \phi = arccos(\frac{q}{p\sqrt{p}})  \space k = 0, 1, 2
 $$
 
 
@@ -397,14 +402,12 @@ Let's return to expressing the final roots in terms of $t$.
 $$
 \phi \in [0, \pi] \implies \frac{\phi}{3}  = \theta \in [0, \frac{\pi}3]
 $$
-
 geogebra: [https://www.geogebra.org/classic/u8uuxw9u](https://www.geogebra.org/classic/u8uuxw9u)
 
 <div style="text-align:center"><img src="https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/b0d72968eb0a4b46960d49659200673e~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1500&h=1149&s=299780&e=png&b=ffffff" alt="Alt" width="540"/></div>
 
 
 For any $\theta  \in [0, \frac{\pi}3]$,  we have
-
 $$
 cos(\theta+\frac{2*1\pi}{3}) < cos(\frac{\phi + 2*2\pi}{3})< cos(\frac{2*0\pi}{3}) \implies  t_1 < t_2 < t_0
 $$
@@ -415,7 +418,7 @@ $$
 \begin{aligned}
 f(t) &= b \cdot t^2 + c \cdot t + d \\
 \frac{d}{dt}[f(t)]^2 = g(t) &= 2b^2 \cdot t^3 + 3bc \cdot t^2 + (c^2 + 2bd) \cdot t + dc \\
-g'(t) &=  6b^2*t^2 + 6bc*t + c^2 +2bd \\
+g'(t) &=  6b^2*t^2 + 6bc*t + c^2 +2bd
 \end{aligned}
 $$
 
@@ -434,35 +437,26 @@ The graphs of the second derivative $g'(t)$ for each of these two functions are 
 <img src="https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/c892ee3904444b558810445065d4bd45~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=2450&h=1544&s=215804&e=png&b=ffffff" alt="Alt" width="48%"/>
 
 Given that $g'(t) =  6b^2*t^2 + 6bc*t + c^2 +2bd$   Because $6t^2 > 0$, Therefore the graph of the function opens upwards, and we have
-
-$$
+ $$
  t_1 < t_2 < t_0
 $$
-
 From observing the graph, we can deduce that
-
 $$
-g'(t_2) < max(g'(t_0), g'(t_1)) 
+g'(t_2) < max(g'(t_0), g'(t_1)) \tag{1}
 $$
-
 Assuming we are in situation 1, where there are local maxima at $t_0$ and $t_1$, while $t_2$ is a local minimum. Then, according to Fermat's lemma, for a local maximum, the second derivative < 0, we have
-
 $$
-g'(t_0) < 0 \ \ and \ \ g'(t_1) < 0  
+g'(t_0) < 0 \ \ and \ \ g'(t_1) < 0  \tag{2}
 $$
-
 For a local minimum, the second derivative > 0, we have
-
 $$
-g'(t_2) > 0  
+g'(t_2) > 0  \tag{3}
 $$
-
 From inequalities (1) and (2), we can deduce that
 
 $$
-g'(t_2) < max(g'(t_0), g'(t_1)) < 0  
+g'(t_2) < max(g'(t_0), g'(t_1)) < 0  \tag{4}
 $$
-
 Inequalities (3) and (4) contradict each other, thus situation 1 does not exist.
 
 Therefore, the closest distance from the Bézier curve must be at the root either $t_0$ or $t_1$.

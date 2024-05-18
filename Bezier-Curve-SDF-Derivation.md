@@ -236,9 +236,7 @@ $$
 \begin{aligned}
 f(x)=x^3 + a_2x^2 + a_1x + a_0  &\implies f''(x) = 6x + 2a_2 =0 \\
 x\to x - \frac{a_2}{3} &\implies x^3 + a_1x + a_0 = 0 
-
 \end{aligned}
-
 $$
 
 Using Cardano's formula variables $p$ and $q$

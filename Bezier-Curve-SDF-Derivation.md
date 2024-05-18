@@ -250,15 +250,10 @@ x^3 = 3px + 2q  \\
 $$
 
 $$
-
-
-
-
 \begin{aligned}
 let \ x\to s+t &\implies x^3 = 3st(s+t) + s^3 + t^3 \\
 &\implies x^3 = 3st\cdot x + s^3 + t^3  
 \end{aligned}
-
 $$
 
 
